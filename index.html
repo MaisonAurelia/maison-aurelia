@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAISON AURÉLIA | Bijoux & Montres</title>
+  <meta name="description" content="Découvrez MAISON AURÉLIA, une collection élégante de bijoux et montres pour femmes et hommes.">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #faf8f3;
+      color: #302820;
+    }
+
+    header {
+      background: #fff;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e9dfce;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 25px;
+      letter-spacing: 3px;
+      color: #a78349;
+      font-weight: bold;
+    }
+
+    nav { display: flex; gap: 25px; align-items: center; }
+
+    nav a {
+      text-decoration: none;
+      color: #40382f;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: #b18b50; }
+
+    .cart {
+      border: 1px solid #b18b50;
+      padding: 10px 16px;
+      background: white;
+      color: #8d6b36;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hero {
+      min-height: 530px;
+      display: flex;
+      align-items: center;
+      padding: 70px 10%;
+      background: linear-gradient(90deg, rgba(35,29,22,.65), rgba(35,29,22,.05)),
+      url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1800&q=85') center/cover;
+      color: white;
+    }
+
+    .hero-content { max-width: 520px; }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      font-weight: normal;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p { font-size: 17px; line-height: 1.8; margin-bottom: 30px; }
+
+    .gold-button {
+      display: inline-block;
+      background: #b18b50;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .section { padding: 75px 7%; text-align: center; }
+
+    .section h2 {
+      font-size: 34px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .subtitle { color: #8c7c69; margin-bottom: 45px; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      text-align: left;
+    }
+
+    .product {
+      background: white;
+      padding-bottom: 22px;
+      border: 1px solid #eee7dc;
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info { padding: 20px; }
+
+    .product h3 { font-size: 19px; font-weight: normal; margin-bottom: 10px; }
+
+    .price { color: #a78349; font-size: 18px; margin-bottom: 16px; }
+
+    .add {
+      width: 100%;
+      padding: 12px;
+      background: #302820;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .add:hover { background: #a78349; }
+
+    .about {
+      background: #eee8dc;
+      padding: 65px 10%;
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    .about h2 { font-size: 32px; font-weight: normal; margin-bottom: 20px; }
+
+    footer {
+      background: #302820;
+      color: #eee4d5;
+      text-align: center;
+      padding: 35px 15px;
+      line-height: 2;
+    }
+
+    footer a { color: #d6b77d; text-decoration: none; }
+
+    .cart-panel {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 20;
+      justify-content: flex-end;
+    }
+
+    .cart-content {
+      background: #faf8f3;
+      width: min(420px, 100%);
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .cart-content h2 { margin-bottom: 25px; }
+
+    .close {
+      float: right;
+      border: none;
+      background: none;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    #cart-items { line-height: 2.2; margin-bottom: 20px; }
+
+    #total { font-size: 20px; margin: 20px 0; }
+
+    .order {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 15px;
+      background: #a78349;
+      color: white;
+      text-decoration: none;
+    }
+
+    @media(max-width: 750px) {
+      header { padding: 18px 5%; flex-wrap: wrap; gap: 15px; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 16px; flex-wrap: wrap; }
+      .logo { font-size: 20px; }
+      .hero { min-height: 450px; padding: 55px 7%; }
+      .products { grid-template-columns: 1fr; }
+      .product img { height: 320px; }
+      .section { padding: 55px 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MAISON AURÉLIA</div>
+
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#apropos">Notre univers</a>
+  </nav>
+
+  <button class="cart" onclick="openCart()">
+    Panier (<span id="count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <h1>L'élégance dans chaque détail.</h1>
+    <p>Découvrez un univers raffiné de bijoux et de montres, pensé pour sublimer chaque instant.</p>
+    <a href="#boutique" class="gold-button">DÉCOUVRIR LA COLLECTION</a>
+  </div>
+</section>
+
+<section class="section" id="boutique">
+  <h2>Notre collection</h2>
+  <p class="subtitle">Des pièces choisies avec élégance.</p>
+
+  <div class="products">
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80" alt="Bijou doré">
+      <div class="product-info">
+        <h3>Collier Élégance</h3>
+        <p class="price">39,90 €</p>
+        <button class="add" onclick="addToCart('Collier Élégance',39.90)">Ajouter au panier</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" alt="Bracelet raffiné">
+      <div class="product-info">
+        <h3>Bracelet Aurélia</h3>
+        <p class="price">29,90 €</p>
+        <button class="add" onclick="addToCart('Bracelet Aurélia',29.90)">Ajouter au panier</button>
+      </div>
+    </article>
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80" alt="Montre élégante">
+      <div class="product-info">
+        <h3>Montre Prestige</h3>
+        <p class="price">69,90 €</p>
+        <button class="add" onclick="addToCart('Montre Prestige',69.90)">Ajouter au panier</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="apropos">
+  <h2>L'univers MAISON AURÉLIA</h2>
+  <p>
+    MAISON AURÉLIA célèbre l'élégance intemporelle.
+    Notre univers associe finesse, raffinement et beauté
+    pour accompagner votre style au quotidien.
+  </p>
+</section>
+
+<footer>
+  <h3>MAISON AURÉLIA</h3>
+  <p>Bijoux & montres pour femmes et hommes.</p>
+  <p>Contact : <a href="mailto:contact@maison-aurelia.fr">Nous contacter</a></p>
+  <p>© 2026 MAISON AURÉLIA - Tous droits réservés.</p>
+</footer>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-content">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Mon panier</h2>
+    <div id="cart-items">Votre panier est vide.</div>
+    <div id="total">Total : 0,00 €</div>
+    <a class="order" id="order-link" href="#" target="_blank">Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+    alert(name + " ajouté au panier !");
+  }
+
+  function updateCart() {
+    document.getElementById('count').textContent = cart.length;
+
+    const items = document.getElementById('cart-items');
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    if (cart.length === 0) {
+      items.textContent = "Votre panier est vide.";
+    } else {
+      items.innerHTML = cart.map(item =>
+        `<div>${item.name} — ${item.price.toFixed(2)} €</div>`
+      ).join('');
+    }
+
+    document.getElementById('total').textContent =
+      'Total : ' + total.toFixed(2).replace('.', ',') + ' €';
+
+    const message = "Bonjour, je souhaite commander :\n" +
+      cart.map(item => item.name + " : " + item.price.toFixed(2) + " €").join("\n") +
+      "\nTotal : " + total.toFixed(2) + " €";
+
+    document.getElementById('order-link').href =
+      "https://wa.me/33600000000?text=" + encodeURIComponent(message);
+  }
+
+  function openCart() {
+    document.getElementById('cart-panel').style.display = 'flex';
+  }
+
+  function closeCart() {
+    document.getElementById('cart-panel').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
